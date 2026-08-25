@@ -11,7 +11,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-3"><p className="text-xs font-bold uppercase tracking-widest text-background/45">Explore</p><Link href="/about">About</Link><Link href="/services">Services</Link><Link href="/insights">Insights</Link><Link href="/contact">Contact</Link></div>
         <div className="flex flex-col gap-3"><p className="text-xs font-bold uppercase tracking-widest text-background/45">Capabilities</p>{services.map(s => <Link key={s.slug} href={`/services/${s.slug}`}>{s.title}</Link>)}</div>
       </div>
-      <div className="flex flex-col gap-5 pt-8 text-sm text-background/55 md:flex-row md:items-center md:justify-between"><p>© {new Date().getFullYear()} Prospertia. All rights reserved.</p><div className="flex flex-wrap gap-5"><a href={site.linkedin}>LinkedIn <ArrowUpRight className="inline size-3" aria-hidden="true" /></a><Link href="/privacy">Privacy</Link><Link href="/cookies">Cookies</Link></div></div>
+      <div className="flex flex-col gap-5 pt-8 text-sm text-background/55 md:flex-row md:items-center md:justify-between"><p>© {new Date().getFullYear()} Prospertia. All rights reserved.</p><div className="flex flex-wrap gap-5"><a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight className="inline size-3" aria-hidden="true" /></a><Link href="/privacy">Privacy</Link><Link href="/cookies">Cookies</Link></div></div>
     </div>
   </footer>
 }
