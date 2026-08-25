@@ -5,7 +5,7 @@ export const site = {
   descriptor: 'Growth & Transformation Consultancy',
   bookingUrl: 'https://calendly.com/prospertia/discovery-call',
   email: 'hello@prospertia.com',
-  linkedin: 'https://www.linkedin.com/company/103494000/',
+  linkedin: 'https://www.linkedin.com/company/prospertia',
 }
 
 export const services = [
