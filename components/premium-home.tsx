@@ -96,7 +96,7 @@ export function PremiumHome() {
           <span className="ph-system-line ph-system-line-2" />
           <span className="ph-system-line ph-system-line-3" />
           <span className="ph-system-line ph-system-line-4" />
-          <div className="ph-system-core"><img src="/logo-mark-color.png" alt="Prospertia" width="164" height="149" /></div>
+          <div className="ph-system-core-wrap"><div className="ph-system-glow" aria-hidden="true" /><div className="ph-system-core"><img src="/logo-mark-color.png" alt="Prospertia" width="164" height="149" /></div></div>
           {capabilities.map(([title], i) => <div key={title} className={`ph-orbit ph-orbit-${i+1}`}><span>0{i+1}</span><strong>{title}</strong></div>)}
         </div>
       </section>
