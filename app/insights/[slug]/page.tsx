@@ -2,10 +2,31 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft } from 'lucide-react'
-import { CTA, RelatedInsights } from '@/components/marketing'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { RelatedInsights } from '@/components/marketing'
 import { ShareRow } from '@/components/share-row'
 import { insights, site } from '@/lib/site-content'
+
+const nextSteps: Record<string, { title: string; description: string; label: string; href: string }> = {
+  'growth-exposes-gaps': {
+    title: 'Turn growth gaps into a 90-day plan',
+    description: 'The Commercial Growth Audit looks across marketing, sales and technology to identify where to focus next.',
+    label: 'Explore the Growth Audit',
+    href: '/#audit',
+  },
+  'getting-more-from-hubspot': {
+    title: 'Make HubSpot support the way your team sells',
+    description: 'See how Prospertia helps teams clarify pipeline ownership, improve reporting and make better use of HubSpot.',
+    label: 'Explore Sales & HubSpot',
+    href: '/services/sales-hubspot',
+  },
+  'practical-ai-plan': {
+    title: 'Find a workflow worth improving with AI',
+    description: 'See how Prospertia helps teams identify practical AI use cases and build a plan to put them to work.',
+    label: 'Explore AI & Transformation',
+    href: '/services/ai-transformation',
+  },
+}
 
 // Blocks are plain strings. A leading "## " renders as a subheading, a
 // leading "> " renders as a pull quote, everything else is a paragraph
@@ -140,6 +161,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params
   const article = insights.find((i) => i.slug === slug)
   if (!article) notFound()
+  const nextStep = nextSteps[article.slug]
 
   const url = `https://prospertia.com/insights/${article.slug}`
   const structuredData = {
@@ -179,8 +201,18 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           {articleCopy[slug].map((block, i) => <ArticleBlock key={i} block={block} i={i} />)}
         </div>
       </article>
+      {nextStep && (
+        <section className="bg-primary text-primary-foreground" aria-labelledby="article-next-step">
+          <div className="mx-auto flex max-w-5xl flex-col items-start gap-6 px-5 py-12 md:py-16">
+            <h2 id="article-next-step" className="text-balance text-3xl font-semibold tracking-tight md:text-4xl">{nextStep.title}</h2>
+            <p className="max-w-2xl text-lg leading-relaxed">{nextStep.description}</p>
+            <Link href={nextStep.href} className="inline-flex items-center gap-3 rounded-full bg-background px-6 py-4 font-bold text-foreground">
+              {nextStep.label}<ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      )}
       <RelatedInsights exclude={article.slug} />
-      <CTA />
     </main>
   )
 }
