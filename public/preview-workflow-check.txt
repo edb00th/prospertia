@@ -1,0 +1,3 @@
+Prospertia preview workflow check
+Branch: preview/workflow-check-20261207
+This file identifies the branch build used to test the GitHub-to-Vercel preview workflow.
